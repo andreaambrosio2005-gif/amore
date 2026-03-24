@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Per te ❤️</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #ffd6e7, #ffc2dc, #ffb0d1);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #7a1646;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 22px;
+      opacity: 0.75;
+      animation: floatUp linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.4) rotate(20deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 18px 70px;
+      text-align: center;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,255,255,0.55);
+      box-shadow: 0 15px 40px rgba(122, 22, 70, 0.16);
+      border-radius: 28px;
+      padding: 26px 20px;
+      width: 100%;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2.2rem, 6vw, 4.4rem);
+      line-height: 1.05;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 4vw, 2.4rem);
+      margin: 10px 0 18px;
+    }
+
+    p {
+      font-size: 1.08rem;
+      line-height: 1.6;
+      margin: 10px 0;
+    }
+
+    .small {
+      opacity: 0.85;
+      font-size: 0.98rem;
+    }
+
+    .main-btn, .secondary-btn, .motivo-btn, .wa-btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+      font-weight: 700;
+    }
+
+    .main-btn:hover, .secondary-btn:hover, .motivo-btn:hover, .wa-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .main-btn {
+      margin-top: 18px;
+      padding: 18px 34px;
+      font-size: 1.2rem;
+      background: linear-gradient(90deg, #ff4f93, #ff6ba8);
+      color: white;
+      box-shadow: 0 12px 25px rgba(255, 79, 147, 0.28);
+    }
+
+    .secondary-btn {
+      margin-top: 18px;
+      padding: 14px 26px;
+      font-size: 1rem;
+      background: white;
+      color: #c2276f;
+      box-shadow: 0 10px 22px rgba(194, 39, 111, 0.14);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .fade-in {
+      animation: fadeInUp 0.8s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .love-text {
+      font-size: clamp(2rem, 6vw, 3.8rem);
+      font-weight: 900;
+      margin: 12px 0;
+      color: #d11f72;
+      text-shadow: 0 2px 12px rgba(255,255,255,0.6);
+    }
+
+    .pulse {
+      display: inline-block;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.08);
+      }
+    }
+
+    .motivi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .motivo-btn {
+      padding: 16px 12px;
+      background: #fff;
+      color: #c11d6a;
+      box-shadow: 0 8px 18px rgba(122, 22, 70, 0.10);
+      font-size: 1rem;
+    }
+
+    .motivo-box {
+      margin-top: 18px;
+      background: rgba(255,255,255,0.85);
+      border-radius: 22px;
+      padding: 20px;
+      min-height: 110px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5);
+      font-size: 1.08rem;
+      line-height: 1.6;
+    }
+
+    .final-box {
+      margin-top: 30px;
+      padding: 24px 18px;
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,240,246,0.95));
+      box-shadow: 0 12px 28px rgba(122, 22, 70, 0.12);
+    }
+
+    .wa-btn {
+      margin-top: 14px;
+      padding: 16px 26px;
+      font-size: 1.05rem;
+      background: #25D366;
+      color: white;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.25);
+    }
+
+    .mini-hearts {
+      font-size: 1.3rem;
+      letter-spacing: 6px;
+      margin: 10px 0 4px;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      font-size: 0.95rem;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 22px 14px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="container">
+    <section class="hero">
+      <div class="card fade-in" id="introCard">
+        <div class="mini-hearts">💗 💕 💗 💕 💗</div>
+        <h1>Per te, amore mio</h1>
+        <p class="small">Ho preparato una piccola sorpresa solo per te...</p>
+        <button class="main-btn pulse" id="clickMeBtn">Cliccami ❤️</button>
+      </div>
+    </section>
+
+    <section class="hidden" id="storySection">
+      <div class="card fade-in">
+        <div class="mini-hearts">💞 💓 💞 💓 💞</div>
+        <div class="love-text">Ti amo bubi</div>
+        <p>
+          Non è una pagina normale.  
+          È un piccolo posto pieno di cuori, pensato solo per ricordarti
+          quanto sei importante per me.
+        </p>
+        <p>
+          Ogni giorno con te ha qualcosa di speciale, e anche quando magari
+          non te lo dico abbastanza, io lo sento sempre.
+        </p>
+        <button class="secondary-btn" id="showProposalBtn">Vai avanti 💌</button>
+      </div>
+    </section>
+
+    <section class="hidden" id="proposalSection">
+      <div class="card fade-in">
+        <h2>Vuoi scoprire una cosa? 🥹</h2>
+        <p>Ho scritto 10 motivi per cui ti amo.</p>
+        <p>E sì... li penso davvero tutti.</p>
+        <button class="main-btn" id="yesBtn">Sì, voglio 💖</button>
+      </div>
+    </section>
+
+    <section class="hidden" id="motiviSection">
+      <div class="card fade-in">
+        <h2>10 motivi per cui ti amo 💘</h2>
+        <p class="small">Premi i numeri e leggili uno alla volta</p>
+
+        <div class="motivi-grid" id="motiviGrid"></div>
+
+        <div class="motivo-box" id="motivoBox">
+          Premi un cuoricino/numero per vedere un motivo ❤️
+        </div>
+
+        <div class="final-box hidden" id="finalBox">
+          <h2>Ce ne sarebbero altri mille...</h2>
+          <p>
+            Ma il più grande è questo:  
+            <strong>perché con te mi sento davvero bene.</strong>
+          </p>
+          <p>
+            E ogni volta che penso a noi, il mio cuore fa sempre la stessa cosa:
+            torna da te.
+          </p>
+          <button class="wa-btn" id="waBtn">Apri il mio messaggio su WhatsApp 💚</button>
+          <div class="footer-note">Ti amo tantissimo ❤️</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const clickMeBtn = document.getElementById("clickMeBtn");
+    const showProposalBtn = document.getElementById("showProposalBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const introCard = document.getElementById("introCard");
+    const storySection = document.getElementById("storySection");
+    const proposalSection = document.getElementById("proposalSection");
+    const motiviSection = document.getElementById("motiviSection");
+    const motiviGrid = document.getElementById("motiviGrid");
+    const motivoBox = document.getElementById("motivoBox");
+    const finalBox = document.getElementById("finalBox");
+    const waBtn = document.getElementById("waBtn");
+    const hearts = document.getElementById("hearts");
+
+    const motivi = [
+      "Ti amo perché riesci a rendere più bello anche un giorno normale.",
+      "Ti amo perché quando ci sei tu, tutto sembra più leggero.",
+      "Ti amo perché il tuo sorriso mi cambia subito l’umore.",
+      "Ti amo perché con te posso essere davvero me stesso.",
+      "Ti amo perché mi fai sentire capito, anche senza parlare troppo.",
+      "Ti amo perché sei dolce in un modo tutto tuo, unico.",
+      "Ti amo perché i momenti con te restano dentro.",
+      "Ti amo perché mi fai venire voglia di costruire qualcosa di bello.",
+      "Ti amo perché sei una presenza che sa di casa.",
+      "Ti amo perché, tra tutte le persone, il mio cuore sceglierebbe sempre te."
+    ];
+
+    let openedCount = 0;
+    const openedSet = new Set();
+
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = ["❤️", "💖", "💕", "💗", "💘"][Math.floor(Math.random() * 5)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (18 + Math.random() * 18) + "px";
+      heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+      hearts.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 8000);
+    }
+
+    setInterval(createHeart, 450);
+
+    clickMeBtn.addEventListener("click", () => {
+      introCard.parentElement.classList.add("hidden");
+      storySection.classList.remove("hidden");
+      storySection.scrollIntoView({ behavior: "smooth" });
+    });
+
+    showProposalBtn.addEventListener("click", () => {
+      proposalSection.classList.remove("hidden");
+      proposalSection.scrollIntoView({ behavior: "smooth" });
+    });
+
+    yesBtn.addEventListener("click", () => {
+      motiviSection.classList.remove("hidden");
+      motiviSection.scrollIntoView({ behavior: "smooth" });
+    });
+
+    motivi.forEach((motivo, index) => {
+      const btn = document.createElement("button");
+      btn.className = "motivo-btn";
+      btn.innerHTML = `💗 ${index + 1}`;
+      btn.addEventListener("click", () => {
+        motivoBox.innerHTML = `<strong>Motivo ${index + 1}:</strong><br>${motivo}`;
+        motivoBox.classList.remove("fade-in");
+        void motivoBox.offsetWidth;
+        motivoBox.classList.add("fade-in");
+
+        if (!openedSet.has(index)) {
+          openedSet.add(index);
+          openedCount++;
+        }
+
+        if (openedCount === motivi.length) {
+          finalBox.classList.remove("hidden");
+        }
+      });
+      motiviGrid.appendChild(btn);
+    });
+
+    waBtn.addEventListener("click", () => {
+      const numero = "39324811680";
+      const messaggio = encodeURIComponent("ti amo bubi ❤️");
+      window.location.href = `https://wa.me/${numero}?text=${messaggio}`;
+    });
+  </script>
+</body>
+</html>
